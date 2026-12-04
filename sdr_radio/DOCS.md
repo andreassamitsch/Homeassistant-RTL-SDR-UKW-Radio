@@ -122,7 +122,7 @@ Am 1.12.2026 um 16:06:18 trennte die Samsung S800D wieder die HTTP-Verbindung na
 
 Daher **Cast auf HLS-Live-AAC** umgestellt: `/live/radio.m3u8`, kurze ca. 1-Sekunden-Segmente `/live/segNNNNNNNN.ts`, MPEG-TS + AAC-LC Stereo 128kbit. Jeder Segment-HTTP-Request hat eine begrenzte Länge; die Gesamtwiedergabe kann unbeschränkt laufen. Das Google-Cast-Gerät bekommt `application/vnd.apple.mpegurl` und `stream_type=LIVE`. Andere Geräte und der Browser verwenden weiterhin den unveränderten MP3- bzw. PCM-Stream. Nur **ein SDR-Tuner**, kein zusätzlicher DVB-Stick.
 
-Die Segmentdateien und die Playlist werden von FFmpeg ausschließlich unter `/dev/shm/hauscheck_sdr_hls` geschrieben (**RAM-tmpfs, kein persistentes Laufwerk**). Maximal ca. 7 Segmente in der Playlist und zwei zum verzögerten Löschen, sodass keine dauerhafte Cache-Ansammlung entsteht.
+Die Segmentdateien und die Playlist werden von FFmpeg ausschließlich unter `/dev/shm/hauscheck_sdr_hls` geschrieben (**RAM-tmpfs, kein persistentes Laufwerk**). Maximal ca. 7 Segmente in der Playlist und fünf zum verzögerten Löschen, sodass keine dauerhafte Cache-Ansammlung entsteht.
 
 Wenn die Playlist nach 7 Sekunden nicht verfügbar ist, startet der explizit ausgelöste Play-Befehl die gewohnte MP3-Variante als Fallback. HLS-Prozess und MP3-Prozess sind entkoppelt: ein HLS-Problem darf das MP3-Radio nicht stoppen. Stream-Status unter `/api/status` → `hls` einschließlich Segment-Request-Zähler und Fehler. Das verwendete Format wird beim Start geloggt. **Kein automatisches Wiederanlaufen nach Stop an der Soundbar.**
 
