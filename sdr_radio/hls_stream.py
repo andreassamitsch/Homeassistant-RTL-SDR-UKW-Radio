@@ -18,6 +18,10 @@ ROOT = Path("/dev/shm/hauscheck_sdr_hls")
 PLAYLIST = "radio.m3u8"
 SEGMENT = re.compile(r"^seg[0-9]{6,12}\.ts$")
 PCM_PER_FRAME = 3840   # stereo, signed 16bit, 48 kHz, 20 ms
+# Short segments reduce the receiver live-edge delay without a Cast reload.
+HLS_SEGMENT_SECONDS = 1
+HLS_LIST_SIZE = 7
+HLS_DELETE_THRESHOLD = 5
 
 
 class HlsStream:
@@ -78,10 +82,11 @@ class HlsStream:
                 "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "warning",
                 "-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "pipe:0",
                 "-c:a", "aac", "-b:a", "128k",
-                "-f", "hls", "-hls_time", "3", "-hls_list_size", "7",
+                "-f", "hls", "-hls_time", str(HLS_SEGMENT_SECONDS),
+                "-hls_list_size", str(HLS_LIST_SIZE),
                 "-hls_segment_type", "mpegts",
-                "-hls_flags", "delete_segments+omit_endlist",
-                "-hls_delete_threshold", "2",
+                "-hls_flags", "delete_segments+omit_endlist+temp_file",
+                "-hls_delete_threshold", str(HLS_DELETE_THRESHOLD),
                 "-hls_segment_filename", str(ROOT / "seg%08d.ts"),
                 str(ROOT / PLAYLIST)
             ]

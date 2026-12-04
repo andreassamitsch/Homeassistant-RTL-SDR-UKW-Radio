@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.9 – 2026-12-04
+
+- Kürzere HLS-Segmente (1 statt 3 Sekunden) für weniger hörbare Verzögerung beim Senderwechsel auf der Cast-Soundbar.
+- Sieben Segmente bleiben im Live-Fenster; fünf abgelaufene Segmente werden zusätzlich als Netzwerkreserve vorgehalten. Atomare Segment-Veröffentlichung verhindert unvollständige Downloads.
+- Senderwechsel belässt die laufende Cast-Sitzung, MP3-Ausgabe, Stereo und RDS unverändert.
+
 ## 0.5.8 – 2026-12-04
 
 - App als stabil eingestuft und eigenständiges GitHub-Repository eingeführt.

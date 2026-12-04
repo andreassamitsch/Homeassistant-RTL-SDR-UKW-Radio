@@ -8,7 +8,9 @@ import unittest
 import secrets
 from collections import deque
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+import tempfile
+import hls_stream
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import http.client
 import json
@@ -107,6 +109,30 @@ class Tests(unittest.TestCase):
         self.assertEqual(meta["title"], "Antenne Steiermark")
         self.assertEqual(meta["artist"], "Live-Radio")
         self.assertEqual(meta["images"], [{"url": "https://example.org/logo.png"}])
+
+    def test_frequency_change_preserves_cast_session(self):
+        session = self.out.session
+        self.out.update_frequency(98.7)
+        self.assertEqual(self.out.session, session)
+        self.assertEqual(self.out.last_frequency, 98.7)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_hls_short_segments_and_retention(self):
+        proc = Mock()
+        proc.poll.return_value = None
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder) / "hls"
+            with patch.object(hls_stream, "ROOT", root), \
+                 patch.object(hls_stream.subprocess, "Popen", return_value=proc) as popen, \
+                 patch.object(hls_stream.threading, "Thread"):
+                stream = hls_stream.HlsStream()
+                stream.start()
+                args = popen.call_args.args[0]
+                self.assertEqual(args[args.index("-hls_time") + 1], "1")
+                self.assertEqual(args[args.index("-hls_list_size") + 1], "7")
+                self.assertEqual(args[args.index("-hls_delete_threshold") + 1], "5")
+                self.assertIn("temp_file", args[args.index("-hls_flags") + 1])
+                self.assertIn("omit_endlist", args[args.index("-hls_flags") + 1])
 
     def test_status_and_retry(self):
         self.assertFalse(self.out.output_state()["output_playing"])
