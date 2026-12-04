@@ -18,4 +18,4 @@ Anschließend **SDR UKW Radio** installieren und konfigurieren. Die Stream-URL m
 
 ## Bestehende Installationen
 
-Die bisherige App im Repository HausCheckHAOS hat eine andere Supervisor-App-ID. Nicht beide Instanzen gleichzeitig betreiben: Sie verwenden denselben USB-Empfänger, Stream-Port und MQTT-Identitäten. Vor einem Installationswechsel Einstellungen und App-Daten sichern. Die bisherige Installation kann bis zur kontrollierten Migration weiterlaufen.
+Die bisherige App im Repository HausCheckHAOS hat eine andere Supervisor-App-ID. Nicht beide Instanzen gleichzeitig betreiben: Sie verwenden denselben USB-Empfänger, Stream-Port und MQTT-Identitäten. Vor einem Installationswechsel Einstellungen und App-Daten sichern. Die App wird ausschließlich in diesem Repository weiterentwickelt. Nach erfolgreicher Migration kann die alte App deinstalliert werden. MQTT-Topic und Sensor-Identität bleiben unverändert, damit bestehende Dashboard-Karten weiter funktionieren.
